@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purple FA — Règlement Général</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#070d1a;
+  --surface:#0d1525;
+  --card:#111d30;
+  --border:#1a2d47;
+  --border2:#243d60;
+  --text:#c8d8f0;
+  --muted:#3d5a7a;
+  --dim:#7a9ab8;
+  --acc:#4a8fff;
+  --acc-bg:rgba(74,143,255,0.08);
+  --acc-bd:rgba(74,143,255,0.22);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;font-size:15px;}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:72px 24px 56px;text-align:center;border-bottom:1px solid var(--border);}
+.hero-bg{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -5%, rgba(74,143,255,0.14) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 35% at 10% 110%, rgba(74,143,255,0.07) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 35% at 90% 110%, rgba(74,143,255,0.05) 0%,transparent 60%);}
+.hero-bg::after{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(74,143,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(74,143,255,0.06) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 85% 85% at 50% 50%,black 20%,transparent 100%);}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--acc-bd);border-radius:999px;padding:6px 18px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;position:relative;}
+.hero-pill::before{content:'';width:6px;height:6px;background:var(--acc);border-radius:50%;box-shadow:0 0 10px var(--acc);animation:blink 2s ease infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{font-size:clamp(56px,11vw,108px);font-weight:900;letter-spacing:-4px;line-height:.95;background:linear-gradient(160deg,#fff 0%,#90b8e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;}
+.hero-rule{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;}
+
+/* NAV */
+.nav-wrap{position:sticky;top:0;z-index:100;background:rgba(7,13,26,0.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 12px;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nlink{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:14px 16px;background:none;border:none;color:var(--muted);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:.3px;white-space:nowrap;position:relative;transition:color .2s;}
+.nlink::after{content:'';position:absolute;bottom:0;left:12px;right:12px;height:2px;border-radius:2px 2px 0 0;background:var(--acc);transform:scaleX(0);transition:transform .25s;}
+.nlink.active{color:var(--acc);}
+.nlink.active::after{transform:scaleX(1);}
+.nlink .ni{font-size:15px;}
+
+/* LAYOUT */
+.layout{max-width:860px;margin:0 auto;}
+
+/* CONTENT */
+.content{padding:40px 24px 80px;}
+.section{display:none;}
+.section.active{display:block;animation:up .35s ease both;}
+@keyframes up{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION HEAD */
+.sec-head{margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+.sec-badge{display:inline-flex;align-items:center;gap:8px;background:var(--acc-bg);border:1px solid var(--acc-bd);border-radius:8px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--acc);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.sec-head h2{font-size:32px;font-weight:800;letter-spacing:-1px;color:#fff;display:flex;align-items:center;gap:12px;line-height:1;}
+.sec-head h2 .sh{font-size:28px;}
+.sec-head p{margin-top:8px;font-size:14px;color:var(--muted);max-width:520px;}
+
+/* RULES */
+.rule{background:var(--surface);border:1px solid var(--border);border-left:3px solid transparent;border-radius:12px;margin-bottom:8px;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.rule:hover{border-color:var(--border2);}
+.rule.open{border-color:var(--acc-bd);border-left-color:var(--acc);box-shadow:0 4px 24px rgba(74,143,255,0.06);}
+.rule-h{display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;user-select:none;}
+.rule-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);background:var(--card);border:1px solid var(--border);padding:3px 8px;border-radius:5px;flex-shrink:0;letter-spacing:1px;}
+.rule-name{flex:1;font-weight:600;font-size:14px;color:var(--text);}
+
+
+
+
+
+
+.chev{color:var(--muted);font-size:10px;transition:transform .25s,color .2s;flex-shrink:0;}
+.rule.open .chev{transform:rotate(180deg);color:var(--acc);}
+
+.rule-body{display:none;border-top:1px solid var(--border);padding:18px;}
+.rule.open .rule-body{display:block;}
+.intro{font-size:13.5px;color:var(--dim);margin-bottom:12px;line-height:1.65;padding:10px 14px;background:var(--card);border-radius:8px;border-left:2px solid var(--acc-bd);}
+.items{display:flex;flex-direction:column;gap:5px;}
+.item{display:flex;align-items:flex-start;gap:9px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 13px;font-size:13.5px;color:var(--dim);line-height:1.5;}
+.item::before{content:'›';font-size:15px;color:var(--border2);flex-shrink:0;}
+
+
+footer{text-align:center;padding:28px 24px;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1.5px;}
+footer span{color:var(--acc);}
+
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .content{padding:28px 16px 60px;}
+  .sec-head h2{font-size:24px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pill">FiveM Roleplay</div>
+  <h1>Purple FA</h1>
+  <p class="hero-rule">Règlement Général — GTA RP</p>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nlink active" onclick="go('general',this)"><span class="ni">📢</span>Général</button>
+    <button class="nlink" onclick="go('conduite',this)"><span class="ni">🚗</span>Conduite</button>
+    <button class="nlink" onclick="go('vocal',this)"><span class="ni">🗣️</span>Vocal</button>
+    <button class="nlink" onclick="go('afk',this)"><span class="ni">⚙️</span>Déco & AFK</button>
+    <button class="nlink" onclick="go('triche',this)"><span class="ni">🎨</span>Triche</button>
+    <button class="nlink" onclick="go('vocabulaire',this)"><span class="ni">💬</span>Vocab RP</button>
+    <button class="nlink" onclick="go('report',this)"><span class="ni">🚨</span>Report</button>
+    <button class="nlink" onclick="go('blessures',this)"><span class="ni">😵</span>Blessures</button>
+    <button class="nlink" onclick="go('mort',this)"><span class="ni">☠️</span>Mort RP</button>
+  </div>
+</div>
+
+<div class="layout">
+
+
+<div class="content">
+
+  <!-- GÉNÉRAL -->
+  <div class="section active" id="general">
+    <div class="sec-head"><div class="sec-badge">01 — Règles de base</div><h2><span class="sh">📢</span> Général</h2><p>Règles fondamentales applicables à tous les joueurs du serveur Purple FA sans exception.</p></div>
+    <div class="rule open"><div class="rule-h" onclick="tog(this)"><span class="rule-num">G-01</span><span class="rule-name">Règles d’Or du RôlePlay</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Respect et Politesse : Ils s'agit des deux choses les plus importantes dans votre RôlePlay</p><div class="items"><div class="item">Il est interdit de prétendre reconnaître quelqu’un de masqué, de par son accent, sa voix ou par des déductions basées sur le nombre de joueurs ayant telles ou telles armes/voitures/tenues. N’oubliez pas que vous êtes des millions de civils à Los Santos !</div><div class="item"> Il est obligatoire d’avoir une tenue appropriée pour votre rôleplay. Les tenues inappropriées ou de nature à perturber, tels que ceux sans bras, sans jambe ou les avatars par défaut, feront l'objet de sanction.</div><div class="item">L'ensemble des preuves RôlePlay (photos, vidéos, enregistrements) doivent impérativement être collectées à l'aide d'un téléphone ou d'une caméra utilisés IG. (ex : Porter plainte, dossier de Mort RP...)</div><div class="item">Les jeux de mots, les insultes ainsi que l’utilisation de noms de personnes ou personnages réels (politiques, légendes, célébrités, etc.) sont strictement interdits.</div></div></div></div>
+  </div>
+
+  <!-- CONDUITE -->
+  <div class="section" id="conduite">
+    <div class="sec-head"><div class="sec-badge">02 — Conduite RP</div><h2><span class="sh">🚗</span> Conduite RP</h2><p>Toute conduite doit être réaliste et cohérente avec le contexte roleplay de la situation.</p></div>
+    <div class="rule open"><div class="rule-h" onclick="tog(this)"><span class="rule-num">C-01</span><span class="rule-name">Conduite Réaliste</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Toute conduite à contresens est interdite, sauf en cas de course-poursuite.</p><div class="items"><div class="item"> Il est obligatoire de rouler à une vitesse réaliste</div><div class="item">Après un accident, même s'il n'y a aucun joueur, il est obligatoire de jouer son PAIN.</div><div class="item">Posséder un véhicule tout-terrain ou 4x4 ne vous autorise pas à gravir des montagnes ou à emprunter des chemins impraticables. Vous devez également adapter votre vitesse en fonction du type de terrain.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">C-02</span><span class="rule-name">Autre</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Il est interdit de garer son véhicule en plein milieu de la route, sur un trottoir ou devant un hôpital ou une entrée de bâtiment.</p><div class="items"><div class="item">Un véhicule fumant, sans capot/portière, ou tordu ne doit plus circuler. Vous devez obligatoirement appeler un mécanicien, la fourrière ou appliquer vous même un kit de réparation. </div><div class="item">Chaque véhicule possède un nombre de places défini qu’il est strictement interdit de dépasser. Il est interdit de porter un joueur dans le but de contourner cette limite.</div></div></div></div>
+  </div>
+
+  <!-- VOCAL -->
+  <div class="section" id="vocal">
+    <div class="sec-head"><div class="sec-badge">03 — Communication</div><h2><span class="sh">🗣️</span> Vocal & Discussion</h2><p>Les règles de communication vocale et textuelle en jeu sur le serveur Purple FA.</p></div>
+    <div class="rule open"><div class="rule-h" onclick="tog(this)"><span class="rule-num">V-01</span><span class="rule-name">Parler en RP</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">L’utilisation d’un vocabulaire “HRP” en jeu est totalement interdit. </p><div class="items"><div class="item">Les expressions telles que "papillons", "gopro", "dieu", "gouvernement", "drône", "là-haut"... et toute allusion au Staffs, et aux vidéos que vous enregistrez, sont considérées comme HRP, et sont strictement interdites.</div><div class="item">Le vocal de proximité doit être utilisé pour les conversations locales.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">V-02</span><span class="rule-name">Autre</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Si un problème survient pendant une scène, assurez-vous de la jouer correctement jusqu'à la fin. Sinon, vous risquez des sanctions.</p><div class="items"><div class="item">L’utilisation de radios extérieures au jeu (Discord, Teamspeak, Mumble...) sont à caractère HRP, il est indispensable d’utiliser la radio en jeu pour vos scènes RP. Le staff se réserve le droit de vous sanctionner lourdement si des informations RP sont données en dehors du jeu.</div><div class="item">Modificateur de voix/Soundboard : Utilisation interdite.</div><div class="item">Le push-to-talk est fortement recommandé pour éviter les bruits parasites.</div></div></div></div>
+  </div>
+
+  <!-- AFK -->
+  <div class="section" id="afk">
+    <div class="sec-head"><div class="sec-badge">04 — Présence</div><h2><span class="sh">⚙️</span> Déconnexion & AFK</h2><p>Règles concernant les absences, déconnexions et comportements AFK sur le serveur.</p></div>
+    <div class="rule open"><div class="rule-h" onclick="tog(this)"><span class="rule-num">D-01</span><span class="rule-name">Quitter une action RP avant qu’elle ne soit terminée est interdit. Pour vous déconnecter, il faudra obligatoirement avoir terminée l'ensemble de vos scènes.</p><div class="items"><div class="item">Se déconnecter pour éviter une arrestation ou une mort RP est interdit.</div><div class="item">En cas de crash ou problème technique, prévenir immédiatement via le Discord.</div><div class="item">Trouver une sortie RP cohérente avec ton personnage avant de quitter.</div><div class="item">Il est interdit de rester AFK dans des zones convoitées sous peine de lourdes sanctions sauf zone suivante Zone AFK, chez soi, dans un hôtel</div></div></div></div>
+  </div>
+
+  <!-- TRICHE -->
+  <div class="section" id="triche">
+    <div class="sec-head"><div class="sec-badge">05 — Intégrité</div><h2><span class="sh">🎨</span> Triche & Modification du Jeu</h2><p>Toute modification non autorisée du jeu est strictement prohibée sur Purple FA.</p></div>
+    <div class="rule open"><div class="rule-h" onclick="tog(this)"><span class="rule-num">T-01</span><span class="rule-name">Cheats & Hacks</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Il est bien entendu strictement interdit d’utiliser des logiciels de triche. Toute tentative entraînera un bannissement permanent, sans aucune possibilité de débannissement. </p><div class="items"><div class="item">Toute tentative de duplication, d’exploitation de bugs ou de glitches dans le but d’obtenir des armes, de l’argent ou d’autres avantages est passible d’un bannissement permanent. Si vous découvrez un bug et en informez le staff, vous pourriez être récompensé en échange.</div><div class="item">L'utilisation des animations doit rester cohérente avec la scène RP et ne doit en aucun cas être excessive ou détournée (ex. : spam, moqueries, provocations, etc.). Les emotes doivent également être employées de manière réaliste et adaptée au contexte RP. Toute utilisation abusive, irréaliste ou hors contexte pourra entraîner des sanctions.</div><div class="item">Toute modification de votre jeu visant à obtenir des avantages est totalement interdite et passible de lourdes sanctions. Ce serveur est basé sur le RolePlay.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">T-02</span><span class="rule-name"> Effets Visuels</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Tracer Effects : Ajout d'effet pour voir la trajectoire des balles des armes à feu = Interdit (Bannissement)</p><div class="items"><div class="item">Hit Effects : Ajout d'effet lorsque vous toucher un joueur avec une arme à feu = Interdit</div><div class="item">Blood Effects : Ajout d'effet lorsque vous prenez des dégâts = Interdit</div><div class="item">En cas de doute, demander validation à un admin avant toute installation.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">T-03</span><span class="rule-name">Interface Utilisateur</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Crosshairs : Ajout d'un réticule autres que celui de base = Interdit</p><div class="items"><div class="item">No Props : Modification visant à supprimer des éléments du jeu (buissons, eau, portes...) = Interdit (Bannissement)</div><div class="item">Clear Night : Modification visant à supprimer la nuit = Interdit (Bannissement)</div><div class="item">FOV Modifier : Modification du champ de vision = Interdit (Bannissement)</div><div class="item">Fichiers RPF : Modification de fichiers du jeu (cheat ou avantages) = Interdit (Bannissement)</div></div></div></div>
+  </div>
+
+  <!-- VOCABULAIRE -->
+  <div class="section" id="vocabulaire">
+    <div class="sec-head"><div class="sec-badge">06 — Langage RP</div><h2><span class="sh">💬</span> Vocabulaire RP</h2><p>Maîtriser le vocabulaire RP est essentiel pour maintenir l'immersion sur Purple FA.</p></div>
+    <div class="rule open"><div class="rule-h" onclick="tog(this)"><span class="rule-num">VR-01</span><span class="rule-name">Notions du RP</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Super Important a Apprendre</p><div class="items"><div class="item"><strong>Freekill</strong> — Action de tuer quelqu’un sans motif légitime.</div><div class="item"><strong>Carkill</strong> — Action de renverser quelqu’un avec un véhicule sans motif légitime.</div><div class="item"><strong>FreePunch</strong> — Action de frapper quelqu’un sans motif légitime.</div><div class="item"><strong>Meta-Gaming</strong> — Action d’utiliser des informations obtenues de façon HRP (via un stream, Discord, etc…)..</div><div class="item"><strong>Power-Gaming</strong> — Action de faire quelques choses irréalisable dans la vraie vie.</div><div class="item"><strong>Fear RP</strong> — Obligation d’agir comme dans la vraie vie. Votre personnage doit ressentir la peur de mourir et éviter les comportements héroïques.</div><div class="item"><strong>Cohérence RP</strong> — C’est le fait d’incarner un rôle, vous devez le jouer à fond pendant toute la durée de votre RP.</div><div class="item"><strong>Raccourci RP</strong> — Le raccourci RP consiste à faire des conclusion hâtives en RôlePlay sur un joueur, un groupe illégal, une entreprise. (Exemple : Véhicule jaune = Vagos)</div><div class="item"><strong>Pain RP</strong> — Il correspond à la simulation de la douleur. En outre, il s'agit d'accepter les effets d'une balle ou d'un coup que notre personnage reçoit.</div><div class="item"><strong>Mass RP</strong> — Considérer que certains lieux (comme les commissariats, hôpitaux ou entreprises) sont toujours animés et peuplés, même si aucun joueur n’est visible. Par exemple, voler un véhicule dans ces endroits est interdit et passible de sanctions.</div><div class="item"><strong>Force RP</strong> — Lorsqu'un joueur force quelqu'un à jouer un rôle sans lui donner de choix d'accepter la scène.</div><div class="item"><strong>Refus scène</strong> — Interdiction de refuser ou d’interrompre une scène RP, quel que soit le contexte ou les événements.</div><div class="item"><strong>StreamHack</strong> — Utiliser des informations obtenues via un stream en RP.</div><div class="item"><strong>Retour Zone</strong> — Ce terme désigne le fait de retourner dans une zone ou une scène après avoir été mis dans le coma.</div><div class="item"><strong>Bunny-Hop</strong> — Se déplacer rapidement en sautillant de manière répétée pour gagner en vitesse.</div><div class="item"><strong>Chicken-Run</strong> — Se déplacer dans tous les sens afin d’esquiver les tirs d’arme à feu.</div><div class="item"><strong>Off-Road</strong> — Le Off-Road consiste à prendre un véhicule adapté à l'environnement dans lequel vous évoluez. (Exemple : Un 4x4 ou un SUV peut aller dans les montagnes ou sur les routes en terre.)</div><div class="item"><strong>CopBait</strong> — Provoquer ou harceler les forces de l’ordre (par insultes, klaxons, etc.) dans le but de lancer une poursuite.</div><div class="item"><strong>Conduite HRP</strong> — Conduire de manière irréaliste ou incohérente sans raison RP (par exemple : rouler à contre-sens, à 300 km/h en ville, ou effectuer des drifts sur la place des cubes).</div><div class="item">Attention, toutes ces infractions sont passibles de Jail pour tout le monde</div></div></div></div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="section" id="report">
+    <div class="sec-head"><div class="sec-badge">07 — Modération</div><h2><span class="sh">🚨</span> Report en Jeu</h2><p>Procédure officielle pour signaler un joueur ou une situation problématique sur Purple FA.</p></div>
+    <div class="rule open"><div class="rule-h" onclick="tog(this)"><span class="rule-num">R-01</span><span class="rule-name">Comment Signaler un Joueur</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Tout signalement doit suivre la procédure officielle pour être traité efficacement.</p><div class="items"><div class="item">Utiliser la commande <strong>/report</strong> pour alerter les admins en ligne.</div><div class="item">Ouvrir un ticket sur le Discord avec les preuves (vidéo, screenshot) pour les cas graves.</div><div class="item">Ne jamais régler un conflit en jeu par la violence ou le RP forcé.</div><div class="item">Conserver les preuves (OBS, logiciel d'enregistrement) avant de signaler.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">R-02</span><span class="rule-name">Faux Reports & Abus</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Le système de report est un outil sérieux. Son abus est sévèrement sanctionné.</p><div class="items"><div class="item">Faire un faux signalement pour nuire à un joueur est interdit.</div><div class="item">Spammer le système de report ou les admins est sanctionné.</div><div class="item">Un report sans preuve valable peut entraîner un avertissement pour son auteur.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">R-03</span><span class="rule-name">Interaction avec les Admins</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Lors d'une intervention admin, un comportement respectueux et coopératif est exigé.</p><div class="items"><div class="item">Répondre honnêtement aux admins lors d'une enquête. Mentir aggrave la sanction.</div><div class="item">Ne pas quitter le jeu lors d'une intervention admin en cours.</div><div class="item">Accepter la décision de l'admin et utiliser le système d'appel si tu n'es pas d'accord.</div><div class="item">Harceler un admin sur Discord ou en jeu est bannable.</div></div></div></div>
+  </div>
+
+  <!-- BLESSURES -->
+  <div class="section" id="blessures">
+    <div class="sec-head"><div class="sec-badge">08 — Blessures</div><h2><span class="sh">😵</span> Blessures</h2><p>Les blessures font partie intégrante du RP et doivent être jouées de façon réaliste.</p></div>
+    <div class="rule open"><div class="rule-h" onclick="tog(this)"><span class="rule-num">B-01</span><span class="rule-name">Jouer sa Blessure</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Toute blessure reçue doit être jouée de façon cohérente avec la nature et la gravité du coup.</p><div class="items"><div class="item">Une balle reçue ne permet pas de continuer à courir comme si rien n'était.</div><div class="item">Les blessures aux jambes doivent entraîner une boiterie jouée en RP.</div><div class="item">Une blessure grave doit aboutir à un état critique joué correctement.</div><div class="item">Ignorer ses blessures de façon flagrante constitue un PowerGaming.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">B-02</span><span class="rule-name">État Critique (Down)</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Lorsque ton personnage est à terre (état critique), des règles strictes s'appliquent.</p><div class="items"><div class="item">À terre, ton personnage peut gémir, appeler à l'aide, mais ne peut pas courir ou se battre.</div><div class="item">Il est interdit de donner des informations tactiques via radio quand on est à terre.</div><div class="item">Attendre les secours (EMS) ou accepter l'aide de joueurs à proximité.</div><div class="item">Se relever seul sans justification RP ou soin est interdit.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">B-03</span><span class="rule-name">Soins & Rétablissement</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">La guérison doit être cohérente avec la gravité des blessures subies.</p><div class="items"><div class="item">Un kit de soin basique ne soigne pas une blessure par balle grave en RP.</div><div class="item">Après des soins EMS, respecter une convalescence RP adaptée.</div><div class="item">Les blessures graves doivent être mentionnées lors des prochaines interactions RP.</div></div></div></div>
+  </div>
+
+  <!-- MORT RP -->
+  <div class="section" id="mort">
+    <div class="sec-head"><div class="sec-badge">10 — Mort RP</div><h2><span class="sh">☠️</span> Mort RP</h2><p>La mort RP est un moment fort du scénario. Elle obéit à des règles précises sur Purple FA.</p></div>
+    <div class="rule open"><div class="rule-h" onclick="tog(this)"><span class="rule-num">M-01</span><span class="rule-name">New Life Rule (NLR)</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Après une mort RP validée, ton personnage repart avec une ardoise vierge sur les événements de sa mort.</p><div class="items"><div class="item">Ton personnage ne se souvient plus des circonstances, des visages et des lieux liés à sa mort.</div><div class="item">Il est interdit de retourner sur le lieu de sa mort dans les 30 minutes suivant celle-ci.</div><div class="item">Venger sa propre mort est strictement interdit (ton perso ne s'en souvient pas).</div><div class="item">Les informations obtenues avant la mort ne peuvent pas être utilisées immédiatement après.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">M-02</span><span class="rule-name">Mort Permanente (Perma-Death)</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">La mort permanente signifie la fin définitive d'un personnage. Elle est exceptionnelle sur Purple FA.</p><div class="items"><div class="item">La perma-death n'est prononcée que par un administrateur après analyse du contexte.</div><div class="item">Elle peut être demandée volontairement par un joueur pour un départ RP scénarisé.</div><div class="item">Après une perma-death, un nouveau personnage doit être créé sans lien avec l'ancien.</div><div class="item">Les biens du personnage décédé sont redistribués selon les règles de succession RP.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">M-03</span><span class="rule-name">Jouer l'Agonie & la Mort</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">La mort doit être jouée avec sérieux et immersion, pas esquivée ou ridiculisée.</p><div class="items"><div class="item">Se relever immédiatement après une mort RP sans attendre les secours est interdit.</div><div class="item">Rire ou se moquer de sa propre mort en OOC pendant l'agonie brise l'immersion.</div><div class="item">Les joueurs présents doivent respecter le moment et ne pas interrompre l'agonie.</div><div class="item">L'EMS doit être contacté avant toute décision de mort définitive sur scène.</div></div></div></div>
+    <div class="rule"><div class="rule-h" onclick="tog(this)"><span class="rule-num">M-04</span><span class="rule-name">Suicide RP</span><span class="chev">▼</span></div><div class="rule-body"><p class="intro">Les scénarios impliquant un suicide RP sont autorisés uniquement dans un cadre strictement encadré.</p><div class="items"><div class="item">Tout scénario de suicide RP doit être validé au préalable par un administrateur.</div><div class="item">Ce type de scénario ne peut être initié sans la présence d'au moins un EMS ou admin.</div><div class="item">L'objectif doit être narratif et scénaristique, jamais pour fuir une situation RP difficile.</div><div class="item">Se suicider pour éviter une arrestation ou une mort adverse est interdit.</div></div></div></div>
+  </div>
+
+</div>
+</div>
+
+<footer><span>Purple FA</span> — Règlement Général GTA FiveM — © 2024</footer>
+
+<script>
+function go(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nlink,.slink').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nlink,.slink').forEach(b=>{
+    if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
+  });
+}
+function tog(h){h.parentElement.classList.toggle('open');}
+</script>
+</body>
+</html>
